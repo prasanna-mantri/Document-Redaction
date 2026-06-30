@@ -5,7 +5,15 @@ import numpy as np
 import easyocr
 import re
 
-reader = easyocr.Reader(['en'])
+@st.cache_resource
+def load_reader():
+    try:
+        return easyocr.Reader(['en'])
+    except Exception as e:
+        st.error(f"Failed to load EasyOCR: {e}")
+        raise
+
+reader = load_reader()
 
 uploaded_file = st.file_uploader(
     "Upload Document",
