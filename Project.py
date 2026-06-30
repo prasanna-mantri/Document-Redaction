@@ -83,7 +83,7 @@ if uploaded_file is not None:
             redaction_boxes.append(box)
         elif re.search(phone_pattern2,text):
             redaction_boxes.append(box)
-        if text.lower().strip() in ["address","contact"]:
+        if text.lower().strip() in ["address","contact","contact.","address."]:
             address_started = True
 
         if address_started:
